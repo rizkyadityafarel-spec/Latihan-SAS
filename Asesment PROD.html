@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>asesment</title>
+</head>
+<body>
+
+<script>
+let pembeli = parseInt(prompt("jumlah Pembeli"));
+let pembeliNya = [];
+let harga = 5000;
+let pendapatan = 0;
+let pembeliDiskonB = 2;
+let pembeliDiskonK = 0;
+let pembeliTidakD = 0;
+
+for (let pembeliKe = 1; pembeliKe <= pembeli; pembeliKe++) {
+console.log(`\n pembeli ${pembeliKe}`);
+
+let jumlahBuku = parseInt(prompt(`pembeli ke ${pembeliKe}: berapa buku :`));
+
+let totalHarga = jumlahBuku * harga;
+let totalDiskon = 0;
+
+if (jumlahBuku > 200) {
+let diskon100 = 100 * harga * 0.07;
+let diskon200 = 100 * harga * 0.17;
+let sisaBuku = jumlahBuku - 200;
+let diskonSisa = sisaBuku * harga * 0.27;
+
+totalDiskon = diskon100 + diskon200 + diskonSisa;
+}
+else if (jumlahBuku > 100) {
+let diskon100 = 100 * harga * 0.07;
+let sisaBuku = jumlahBuku - 100;
+let diskonSisa = sisaBuku * harga * 0.17;
+
+totalDiskon = diskon100 + diskonSisa;
+} 
+else {
+console.log("Tidak mendapat diskon");
+}
+
+let totalBayar = totalHarga - totalDiskon;
+pendapatan += totalBayar;
+
+let dataPembeli = {
+nama: pembeliKe,
+jumlahBuku: jumlahBuku,
+totalSetelahDiskon: totalDiskon
+};
+pembeliNya.push(dataPembeli);
+
+console.log(`Total Harga  : ${totalHarga}`);
+console.log(`Total Diskon : ${totalDiskon}`);
+console.log(`Total Bayar  : ${totalBayar}`);
+}
+
+console.log('\n=== daftar pembeli ===');
+console.log(pembeliNya);
+
+console.log("\nrekapan");
+console.log(`Total Pendapatan  : Rp ${pendapatan}`);
+console.log(`Rata-rata Pembeli : Rp ${pendapatan / pembeli}`);
+console.log(`Pembeli Diskon Besar : ${pembeliDiskonB}`);
+console.log(`Pembeli Diskon Kecil : ${pembeliDiskonK}`);
+console.log(`Pembeli Tidak Ada Diskon : ${pembeliTidakD}`);
+
+</script>
+
+</body>
+</html>
